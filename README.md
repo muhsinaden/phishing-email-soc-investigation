@@ -92,7 +92,7 @@ Windows:
 ### 3. Install the project
 
 ```bash
-python -m pip install -e .
+python -m pip install -e ".[test]" .
 ```
 
 ### 4. Configure VirusTotal API access
