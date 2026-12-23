@@ -6,6 +6,7 @@ from phishing_triage.email_parser import parse_email
 from phishing_triage.ioc_extractor import extract_iocs
 from phishing_triage.threat_intel import enrich_iocs
 from phishing_triage.incident_classifier import classify_incident
+from phishing_triage.report_formatter import format_threat_intelligence
 
 
 def investigate_email(file_path):
@@ -32,10 +33,13 @@ def investigate_email(file_path):
     print("[4] Classifying incident...")
     classification = classify_incident(iocs, threat_results)
 
+    print("[5] Formatting threat intelligence report...")
+    threat_summary = format_threat_intelligence(threat_results)
+
     return {
         "email": email_data,
         "indicators": iocs,
-        "threat_intelligence": threat_results,
+        "threat_intelligence": threat_summary,
         "classification": classification,
     }
 
