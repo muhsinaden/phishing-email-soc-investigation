@@ -15,10 +15,14 @@ def investigate_email(file_path):
     email_data = parse_email(file_path)
 
     print("[2] Extracting indicators...")
-    email_text = Path(file_path).read_text(
-        encoding="utf-8",
-        errors="replace"
-    )
+
+    email_text = "\n".join([
+        email_data.get("subject", ""),
+        email_data.get("from", ""),
+        email_data.get("to", ""),
+        email_data.get("reply_to", ""),
+        email_data.get("body", ""),
+    ])
 
     iocs = extract_iocs(email_text)
 
@@ -28,14 +32,12 @@ def investigate_email(file_path):
     print("[4] Classifying incident...")
     classification = classify_incident(iocs, threat_results)
 
-    report = {
+    return {
         "email": email_data,
         "indicators": iocs,
         "threat_intelligence": threat_results,
         "classification": classification,
     }
-
-    return report
 
 
 def main():
@@ -68,7 +70,7 @@ def main():
         print("Report saved to:", output_file)
 
     except Exception as error:
-        print("Investigation failed:", error)
+        parser.exit(1, f"Investigation failed: {error}\n")
 
 
 if __name__ == "__main__":
