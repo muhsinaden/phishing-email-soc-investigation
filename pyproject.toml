@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phishing-email-triage-lab"
+version = "0.1.0"
+description = "A SOC analyst tool for phishing email investigation and IOC enrichment."
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32,<3.0",
+    "python-dotenv>=1.0,<2.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0,<10.0"]
+
+[project.scripts]
+phishing-triage = "phishing_triage.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
