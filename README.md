@@ -6,7 +6,7 @@ A practical Python-based Security Operations Center (SOC) investigation tool des
 
 This project simulates a Tier 1 SOC analyst workflow for investigating suspicious email messages. It parses `.eml` files, extracts potential indicators, enriches available indicators through the VirusTotal API, assesses investigation findings, and generates a structured JSON report.
 
-The project is built as a hands-on cybersecurity portfolio project to demonstrate defensive security skills and practical Python development.
+Built as a hands-on cybersecurity portfolio project to demonstrate defensive security skills and practical Python development.
 
 ## Key Features
 
@@ -14,13 +14,13 @@ The project is built as a hands-on cybersecurity portfolio project to demonstrat
 - **IOC Extraction:** Identifies URLs, IPv4 addresses, and domains from email content.
 - **Threat Intelligence:** Queries VirusTotal for available IOC intelligence.
 - **Incident Classification:** Assigns a risk level based on available investigation findings.
-- **JSON Reporting:** Generates structured investigation reports.
-- **Automated Testing:** Includes pytest tests for IOC extraction.
+- **JSON Reporting:** Generates structured investigation reports with concise threat intelligence summaries.
+- **Automated Testing:** Includes 13 automated tests covering email parsing, IOC extraction, incident classification, and report formatting.
 - **Continuous Integration:** Uses GitHub Actions to automatically run tests on repository updates.
 
 ## Technologies Used
 
-- Python 3.13
+- Python 3.10+
 - VirusTotal API
 - Requests
 - Python-dotenv
@@ -35,7 +35,8 @@ The project is built as a hands-on cybersecurity portfolio project to demonstrat
 3. Extract potential URLs, domains, and IP addresses.
 4. Enrich extracted indicators using VirusTotal.
 5. Classify the investigation based on available intelligence.
-6. Generate a JSON investigation report.
+6. Format threat intelligence results.
+7. Generate a JSON investigation report.
 
 ## Project Structure
 
@@ -53,9 +54,13 @@ phishing-email-soc-investigation/
 │       ├── incident_classifier.py
 │       ├── ioc_extractor.py
 │       ├── main.py
+│       ├── report_formatter.py
 │       └── threat_intel.py
 ├── tests/
-│   └── test_ioc_extractor.py
+│   ├── test_email_parser.py
+│   ├── test_incident_classifier.py
+│   ├── test_ioc_extractor.py
+│   └── test_report_formatter.py
 ├── .env.example
 ├── .gitignore
 ├── pyproject.toml
@@ -114,10 +119,10 @@ reports/investigation_report.json
 
 ## Automated Testing
 
-Install pytest:
+Install the testing dependencies:
 
 ```bash
-python -m pip install pytest
+python -m pip install -e ".[test]"
 ```
 
 Run the tests:
@@ -126,14 +131,20 @@ Run the tests:
 pytest -v
 ```
 
-Current test coverage includes:
+Test coverage includes:
 
+- Email header and body parsing.
+- Multipart email parsing.
+- Handling missing email files.
 - URL and domain extraction.
 - Excluding domains found inside email addresses.
-- Valid IPv4 extraction.
-- Rejecting invalid IPv4 addresses.
+- Valid and invalid IPv4 address handling.
+- Incident risk classification.
+- Malicious and suspicious detection handling.
+- Threat intelligence report formatting.
+- Handling unavailable threat intelligence results.
 
-**Latest verified result: 4 tests passed.**
+**Latest verified result: 13 tests passed.**
 
 GitHub Actions automatically executes the test suite when changes are pushed to the main branch or submitted through a pull request.
 
@@ -144,13 +155,13 @@ GitHub Actions automatically executes the test suite when changes are pushed to 
 - Does not directly open potentially malicious URLs.
 - Uses VirusTotal for external threat intelligence lookup.
 - A lack of malicious detections does not establish that an email or indicator is safe.
-- Risk classifications depend on the available investigation evidence and should be reviewed by an analyst.
+- Risk classifications depend on available investigation evidence and should be reviewed by an analyst.
 
 ## Project Status
 
-Core email parsing, IOC extraction, VirusTotal integration, incident classification, JSON reporting, automated tests, and GitHub Actions CI are implemented.
+Core email parsing, IOC extraction, VirusTotal integration, incident classification, JSON reporting, automated testing, and GitHub Actions CI are implemented.
 
-Further improvements will expand investigation coverage, test coverage, and reporting capabilities.
+Further improvements may expand investigation coverage, test coverage, and reporting capabilities.
 
 ## Author
 
