@@ -1,7 +1,9 @@
 import os
 import time
 import requests
+from dotenv import load_dotenv
 
+load_dotenv()
 
 VIRUSTOTAL_API = "https://www.virustotal.com/api/v3"
 
@@ -14,29 +16,18 @@ def check_indicator(indicator):
     if not api_key:
         return {"error": "VirusTotal API key not configured"}
 
-    headers = {
-        "x-apikey": api_key
-    }
-
-    url = f"{VIRUSTOTAL_API}/search"
-
-    params = {
-        "query": indicator
-    }
+    headers = {"x-apikey": api_key}
 
     try:
         response = requests.get(
-            url,
+            f"{VIRUSTOTAL_API}/search",
             headers=headers,
-            params=params,
+            params={"query": indicator},
             timeout=15
         )
 
         response.raise_for_status()
-
-        data = response.json()
-
-        return data
+        return response.json()
 
     except requests.RequestException as error:
         return {"error": str(error)}
@@ -47,16 +38,19 @@ def enrich_iocs(iocs):
 
     results = {}
 
-    for category, indicators in iocs.items():
+    indicators = [
+        (category, indicator)
+        for category, values in iocs.items()
+        for indicator in values
+    ]
 
-        results[category] = {}
+    for index, (category, indicator) in enumerate(indicators):
 
-        for indicator in indicators:
+        results.setdefault(category, {})
 
-            results[category][indicator] = check_indicator(
-                indicator
-            )
+        results[category][indicator] = check_indicator(indicator)
 
+        if index < len(indicators) - 1:
             time.sleep(15)
 
     return results
