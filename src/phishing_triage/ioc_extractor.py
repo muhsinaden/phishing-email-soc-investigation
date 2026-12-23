@@ -1,3 +1,4 @@
+
 import hashlib
 import ipaddress
 import re
@@ -15,7 +16,8 @@ IP_PATTERN = re.compile(
 )
 
 DOMAIN_PATTERN = re.compile(
-    r"\b(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}"
+    r"(?<![@\w.-])"
+    r"(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}"
     r"[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}\b"
 )
 
@@ -27,7 +29,6 @@ def extract_iocs(text):
     ips = set()
     domains = set()
 
-    # Extract URLs and remove trailing punctuation.
     for match in URL_PATTERN.findall(text):
         url = match.rstrip(".,;:!?)]}")
         urls.add(url)
@@ -41,7 +42,6 @@ def extract_iocs(text):
             except ValueError:
                 domains.add(hostname.lower())
 
-    # Extract and validate IPv4 addresses.
     for match in IP_PATTERN.findall(text):
         try:
             ipaddress.IPv4Address(match)
@@ -49,7 +49,6 @@ def extract_iocs(text):
         except ValueError:
             continue
 
-    # Extract standalone domain names.
     for match in DOMAIN_PATTERN.findall(text):
         domains.add(match.lower())
 
