@@ -1,0 +1,21 @@
+From: Account Security <security@example.test>
+To: analyst@example.com
+Reply-To: suspicious-reply@example.test
+Subject: Urgent: Verify Your Account
+Date: Tue, 22 Dec 2026 09:30:00 +0000
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Customer,
+
+We detected unusual activity on your account.
+
+Please review your account immediately:
+https://secure-account.example.test/login
+
+Reference IP: 203.0.113.10
+
+If you did not request this action, contact our security team.
+
+Regards,
+Account Security Team
